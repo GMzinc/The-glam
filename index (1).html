@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Glam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Permanent+Marker&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rua à noite, tinta fresca, atitude — um salão que é galeria de grafite
+   IDEA: um letreiro neon velho num muro grafitado que acompanha você a página inteira
+   PICTURE: a logo em neon falhado que, ao rolar, encolhe e vira a marca fixa no topo
+   COLOUR and TYPE: café expresso + creme da marca, bronze; spray rosa/ciano/violeta; Cormorant (logo) + Permanent Marker + Outfit
+   LAYOUT: um muro só, sem faixas; texto que acende com a rolagem, letreiro corrido, grade de serviços, feed, convite */
+:root{color-scheme:dark;--bg:#16100c;--ink:#f3ebe0;--mute:#c4b4a2;--cream:#f7efe4;--brown:#5b4232;--pink:#ff3d8b;--cyan:#2fd6d0;--gold:#d8ad6a;--violet:#8a3cff;
+ --glow:0 0 4px #fff,0 0 14px rgba(255,214,170,.9),0 0 34px rgba(255,61,139,.7),0 0 80px rgba(255,61,139,.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+
+/* MURO ÚNICO (fixo, a página inteira) */
+.wall{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 54px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 120px),
+  #1d1510;
+ opacity:.22;filter:saturate(.3);transition:opacity 1.8s ease 1.1s,filter 1.8s ease 1.1s}
+body.on .wall{opacity:1;filter:none}
+.wall::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.paint{position:absolute;left:-8%;top:-8%;width:116%;height:116%;will-change:transform,filter}
+.dim{position:absolute;inset:0;background:#120c09;opacity:var(--dim,0)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(5vw,16px);
+ background:rgba(18,12,9,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);
+ opacity:var(--nav,0);transform:translateY(calc((1 - var(--nav,0)) * -100%))}
+.slot{width:150px;height:46px;flex:none}
+.links{display:flex;gap:clamp(14px,2.5vw,30px);align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.links a:hover{color:#fff}
+.links .cta{min-height:42px;padding:8px 18px;color:#fff}
+.nb{display:none;font:500 22px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--cream);text-shadow:var(--glow)}
+@media(max-width:640px){.links a:not(.cta){display:none}}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;place-items:center;position:relative}
+.logo{position:relative;z-index:11;text-align:center;color:var(--cream);font-family:"Cormorant Garamond",Didot,serif;transform-origin:50% 50%;will-change:transform}
+.logo .t{display:block;font-size:clamp(18px,2.6vw,34px);letter-spacing:.55em;margin-right:-.55em;font-weight:500}
+.glam{display:block;margin:0;font:500 clamp(96px,20vw,290px)/.9 "Cormorant Garamond",Didot,serif;letter-spacing:.02em;white-space:nowrap}
+.bs{display:flex;align-items:center;gap:1.2em;justify-content:center;font-size:clamp(14px,1.9vw,24px);letter-spacing:.4em;font-weight:500}
+.bs::before,.bs::after{content:"";height:1px;width:clamp(40px,14vw,200px);background:currentColor;opacity:.8}
+.spray{position:absolute;left:50%;top:52%;z-index:-1;transform:translate(-46%,-50%) rotate(-9deg);font:clamp(90px,19vw,270px)/1 "Rubik Wet Paint",cursive;
+ color:transparent;-webkit-text-stroke:3px var(--pink);pointer-events:none;white-space:nowrap}
+.sub{position:absolute;left:0;right:0;bottom:calc(50% - clamp(150px,19vw,250px));text-align:center;font:clamp(20px,3vw,30px)/1.2 "Permanent Marker",cursive;color:#fff;transform:rotate(-2deg)}
+.sub b{color:var(--gold);font-weight:400}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);text-decoration:none}
+.cue i{width:2px;height:34px;background:linear-gradient(var(--pink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* NEON FALHADO */
+.neon{display:inline-block;color:#4a3d33}
+.lit .neon{animation:ignite 1.6s steps(1,end) both;animation-delay:var(--d,0s)}
+.lit .n1{--d:.15s}.lit .n2{--d:.55s}.lit .n3{--d:.35s}.lit .n4{--d:1s}.lit .n5{--d:.7s}.lit .n6{--d:1.35s}
+.lit .broken{animation:ignite 1.6s steps(1,end) 1s both,buzz 7s steps(1,end) 3s infinite}
+@keyframes ignite{0%,6%,14%,30%,42%{color:#4a3d33;text-shadow:none}4%,10%,22%,36%,48%,100%{color:var(--cream);text-shadow:var(--glow)}}
+@keyframes buzz{0%,61%,63.5%,66%,100%{color:var(--cream);text-shadow:var(--glow)}60%,62.5%,64.5%{color:#6b5a4c;text-shadow:0 0 6px rgba(255,61,139,.35)}65%{color:var(--cream);text-shadow:0 0 2px #fff,0 0 8px rgba(255,214,170,.6)}}
+.spray{opacity:0}
+.lit .spray{animation:pink 2.2s steps(1,end) 1.6s both,pinkbuzz 5s steps(1,end) 4s infinite}
+@keyframes pink{0%,20%,45%{opacity:.08;filter:none}12%,30%,60%,100%{opacity:.75;filter:drop-shadow(0 0 6px #ff3d8b) drop-shadow(0 0 24px rgba(255,61,139,.8))}}
+@keyframes pinkbuzz{0%,78%,80%,100%{opacity:.75}79%,81%{opacity:.15}}
+.extras{position:absolute;inset:0;pointer-events:none;opacity:var(--heroFade,1)}.cue{pointer-events:auto}
+.sub,.cue{opacity:0;transition:opacity .8s ease 2.4s}
+body.on .sub,body.on .cue{opacity:1}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:20;background:radial-gradient(60% 50% at 50% 45%,rgba(255,220,190,.16),transparent 70%);opacity:0}
+body.on .flash{animation:flash 1.6s steps(1,end) .5s both}
+@keyframes flash{0%,8%,20%,100%{opacity:0}4%,14%{opacity:1}}
+
+/* TEXTO QUE ACENDE */
+.story{height:260vh;position:relative}
+.pin{position:sticky;top:0;height:100svh;display:grid;align-items:center}
+.words{margin:0;font:500 clamp(32px,5.2vw,68px)/1.12 "Cormorant Garamond",serif;text-wrap:balance;max-width:24ch}
+.words span{color:rgba(243,235,224,.13);transition:color .35s,text-shadow .35s}
+.words span.on{color:var(--cream);text-shadow:0 0 18px rgba(255,214,170,.35)}
+.words span.bl.on{color:#c9fbff;text-shadow:0 0 6px #fff,0 0 20px var(--cyan),0 0 50px rgba(47,214,208,.6)}
+.words span.pk.on{color:#ffd2e4;text-shadow:0 0 6px #fff,0 0 20px var(--pink),0 0 50px rgba(255,61,139,.6)}
+.kicker{font:clamp(20px,2.4vw,28px) "Permanent Marker",cursive;color:var(--cyan);margin:0 0 18px;transform:rotate(-2deg);display:inline-block;text-shadow:0 0 18px rgba(47,214,208,.6)}
+
+/* LETREIRO CORRIDO */
+.marq{overflow:hidden;padding:30px 0;transform:rotate(-3deg);margin:40px -2vw}
+.row{display:flex;gap:.6em;white-space:nowrap;will-change:transform;font-size:clamp(54px,9vw,120px);line-height:1.05}
+.row span{flex:none}
+.r1{font-family:"Rubik Wet Paint",cursive;color:transparent;-webkit-text-stroke:2px var(--pink);filter:drop-shadow(0 0 10px rgba(255,61,139,.55))}
+.r2{font:italic 500 clamp(54px,9vw,120px)/1.05 "Cormorant Garamond",serif;color:var(--cream);text-shadow:0 0 22px rgba(255,214,170,.3)}
+.r2 .dot{color:var(--gold)}
+
+/* SEÇÕES PADRÃO */
+section.blk{padding:clamp(70px,10vw,140px) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:clamp(28px,4vw,48px)}
+h2{font:500 clamp(40px,5.4vw,64px)/1.02 "Cormorant Garamond",serif;margin:0;color:var(--cream);text-wrap:balance}
+h2 em{font-style:italic;color:var(--gold)}
+.lead{margin:0;max-width:46ch;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.svc{position:relative;padding:28px;border-radius:18px;background:rgba(22,15,11,.72);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+ transition:border-color .3s,transform .3s,box-shadow .3s}
+.svc:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 40px -8px var(--c)}
+.svc svg{width:36px;height:36px;stroke:var(--c);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--c))}
+.svc h3{margin:16px 0 6px;font:500 28px/1.1 "Cormorant Garamond",serif;color:#fff}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.svc.in{animation:edge 1.1s steps(1,end) var(--dl,0s) both}
+@keyframes edge{0%,20%,45%{border-color:rgba(255,255,255,.08);box-shadow:none}10%,32%{border-color:var(--c);box-shadow:0 0 30px -6px var(--c)}100%{border-color:rgba(255,255,255,.08)}}
+
+.rv{opacity:0;transform:translateY(46px);transition:opacity .8s ease var(--dl,0s),transform .9s cubic-bezier(.2,.8,.2,1) var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:800px){.ig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ig a{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;text-decoration:none;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.ig a:hover{transform:scale(1.03);box-shadow:0 0 30px -4px var(--pink)}
+.ig svg{width:34%;height:34%;stroke:rgba(255,255,255,.9);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+
+.cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;
+ background:var(--pink);color:#fff;box-shadow:0 0 0 3px #16100c,0 0 0 5px var(--cyan),0 0 34px rgba(255,61,139,.55);transition:transform .2s;white-space:nowrap}
+.cta:hover{transform:translateY(-2px) rotate(-1deg)}
+.cta:focus-visible,.links a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+
+.final{text-align:center;padding:clamp(90px,14vw,180px) 0}
+.final .the{font:clamp(28px,4vw,46px)/1 "Permanent Marker",cursive;color:rgba(47,214,208,.2);transform:rotate(-6deg);display:inline-block}
+.final.lit .the{animation:cy 1.4s steps(1,end) .2s both}
+@keyframes cy{0%,18%,40%{color:rgba(47,214,208,.2);text-shadow:none}10%,28%,55%,100%{color:var(--cyan);text-shadow:0 0 20px rgba(47,214,208,.8),0 0 50px rgba(47,214,208,.5)}}
+.final .glam{font-size:clamp(84px,15vw,200px)}
+.final .bs{margin:6px 0 28px;color:var(--cream)}
+.final p{color:var(--mute);max-width:44ch;margin:0 auto 30px;font-size:17px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid rgba(255,255,255,.07);background:rgba(18,12,9,.6)}
+
+
+/* ABA DE AGENDAMENTO */
+.book{position:fixed;inset:0;z-index:30;overflow-y:auto;background:rgba(18,12,9,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.book.open{opacity:1;visibility:visible}
+body.booking{overflow:hidden}
+.bk-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;padding:0 max(5vw,16px);background:rgba(18,12,9,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.bk-brand{font:500 22px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--cream);text-shadow:var(--glow);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:var(--ink);text-decoration:none;font-size:15px}
+.back:hover{border-color:var(--cyan)}
+.bk-body{padding:clamp(30px,5vw,60px) 0 80px}
+.bk-grid{display:grid;gap:24px;align-items:start}
+@media(min-width:900px){.bk-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.badge{display:inline-block;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);margin-bottom:16px}
+.card{background:rgba(26,18,13,.82);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.card+.card{margin-top:16px}
+.card h3{margin:0 0 4px;font:500 26px/1.1 "Cormorant Garamond",serif;color:#fff}
+.card .hint{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:rgba(255,255,255,.35)}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 22px -4px var(--pink)}
+.chip:focus-visible,.fld input:focus-visible,.fld textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:none;width:68px;min-height:76px;display:grid;place-items:center;align-content:center;gap:0;scroll-snap-align:start}
+.day b{font:600 22px/1 Outfit,sans-serif}.day small{font-size:12px;opacity:.8}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-size:14px;color:var(--mute)}
+.fld input,.fld textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;min-height:48px}
+.fld textarea{min-height:90px;resize:vertical}
+.two{display:grid;gap:0 14px}@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.sum{position:sticky;top:88px}
+.sum dl{margin:0 0 18px;display:grid;gap:10px}
+.sum dt{font-size:13px;color:var(--mute)}.sum dd{margin:0;color:#fff;font-size:16px}
+.sum dd.empty{color:rgba(243,235,224,.35)}
+.btns{display:grid;gap:10px}
+.btn{min-height:48px;border-radius:999px;font:600 16px Outfit,sans-serif;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--pink);color:#fff;box-shadow:0 0 0 3px #16100c,0 0 0 5px var(--cyan)}
+.btn.pri[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.sec{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--ink)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.msg{font-size:14px;color:var(--cyan);min-height:1.4em;margin:10px 0 0}
+.fine{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cue i{animation:none}
+ .lit .neon,.lit .broken,.lit .spray,.final.lit .the,body.on .flash,.svc.in{animation:none}
+ .neon{color:var(--cream);text-shadow:var(--glow)}.spray{opacity:.7}.final .the{color:var(--cyan)}
+ .wall{transition:none}.rv{opacity:1;transform:none;transition:none}.words span{color:var(--cream)}.nb{display:block}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-sc" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></symbol>
+ <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/></symbol>
+ <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h8"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 5 20 4c-1 9-5 15-15 15zM5 19l7-7"/></symbol>
+ <symbol id="i-brush" viewBox="0 0 24 24"><path d="M14 3l7 7-8 8-7-7zM6 11l-3 10 10-3"/></symbol>
+ <symbol id="i-nail" viewBox="0 0 24 24"><path d="M8 21V9a4 4 0 0 1 8 0v12zM10.5 8.5a1.5 1.5 0 0 1 3 0"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+</svg>
+<div class="wall" aria-hidden="true">
+<svg class="paint" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="30"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="haze"><feGaussianBlur stdDeviation="40"/></filter>
+   </defs>
+   <g filter="url(#haze)" opacity=".55">
+    <ellipse cx="160" cy="140" rx="220" ry="160" fill="#8a3cff"/>
+    <ellipse cx="860" cy="470" rx="240" ry="170" fill="#ff3d8b"/>
+    <ellipse cx="880" cy="110" rx="160" ry="120" fill="#2fd6d0" opacity=".6"/>
+    <ellipse cx="380" cy="540" rx="200" ry="120" fill="#d8ad6a" opacity=".35"/>
+   </g>
+   <g fill="none" stroke-linecap="round" filter="url(#rough)">
+    <path d="M-40 150 C 80 60, 200 220, 360 90" stroke="#ff3d8b" stroke-width="38" opacity=".4"/>
+    <path d="M690 40 C 830 -10, 980 90, 900 200 S 760 300, 860 400" stroke="#2fd6d0" stroke-width="20" opacity=".35"/>
+    <path d="M30 600 C 110 480, 260 560, 320 450" stroke="#8a3cff" stroke-width="54" opacity=".42"/>
+    <path d="M560 640 C 600 560, 700 600, 760 520" stroke="#ff3d8b" stroke-width="26" opacity=".3"/>
+   </g>
+   <g stroke-linecap="round" opacity=".45">
+    <path d="M330 120v70" stroke="#ff3d8b" stroke-width="7"/><path d="M250 150v44" stroke="#ff3d8b" stroke-width="5"/>
+    <path d="M300 470v80" stroke="#8a3cff" stroke-width="9"/><path d="M230 520v50" stroke="#8a3cff" stroke-width="6"/>
+    <path d="M880 230v60" stroke="#2fd6d0" stroke-width="5"/>
+   </g>
+   <g id="dots" filter="url(#soft)"></g>
+   <g fill="none" stroke="#d8ad6a" stroke-width="3" opacity=".5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M880 60l12 26 27 5-21 18 5 28-23-14-25 14 7-28-21-18 28-5z"/>
+    <path d="M90 300l36 9M108 282v36"/>
+    <path d="M520 70c30-30 70 10 40 30s-50 40-10 50"/>
+    <path d="M930 560c18-28 46-28 64 0"/>
+    <path d="M610 330l20 20m0-20l-20 20" stroke="#ff3d8b"/>
+   </g>
+  </svg>
+<div class="dim" id="dim"></div>
+</div>
+<div class="flash" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Principal">
+ <span class="slot" id="slot"><span class="nb">THE GLAM</span></span>
+ <div class="links"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#instagram">Instagram</a><a class="cta" href="#agendamento">Agendar</a></div>
+</nav>
+
+<main>
+ <header class="hero" id="hero">
+  <div class="logo" id="logo">
+   <span class="spray" aria-hidden="true">glam</span>
+   <span class="t neon n1">THE</span>
+   <h1 class="glam" aria-label="The Glam"><span class="neon n2">G</span><span class="neon n3">L</span><span class="neon n4 broken">A</span><span class="neon n5">M</span></h1>
+   <span class="bs neon n6">BEAUTY SPACE</span>
+  </div>
+  <div class="extras" id="extras"><a class="cue" href="#sobre"><i></i>role para entrar</a></div>
+ </header>
+
+ <section class="story" id="sobre">
+  <div class="pin"><div class="wrap">
+   <span class="kicker">prazer,</span>
+   <p class="words" id="words">Oi, eu sou a Kay. Sou uma menina incrível, com sonhos incríveis, um cabelo azul e um sorriso mais lindo que mil sóis. <em class="end">Eu vou fazer o The Glam ser o maior salão do Brasil.</em></p>
+  </div></div>
+ </section>
+
+ <div class="marq" aria-hidden="true">
+  <div class="row r1" id="r1"></div>
+  <div class="row r2" id="r2"></div>
+ </div>
+
+ <section class="blk" id="servicos">
+  <div class="wrap">
+   <div class="head rv"><h2>Nossos <em>serviços</em></h2><p class="lead">Do básico bem feito até a transformação completa, tudo num lugar só.</p></div>
+   <div class="grid" id="svcs"></div>
+  </div>
+ </section>
+
+ <section class="blk" id="instagram">
+  <div class="wrap">
+   <div class="head rv"><div><h2>Siga a <em>@theglamsalao</em></h2><p class="lead" style="margin-top:12px">Antes e depois, cores novas e os bastidores do salão.</p></div>
+    <a class="cta" href="https://www.instagram.com/theglamsalao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Seguir no Instagram</a></div>
+   <div class="ig" id="ig"></div>
+  </div>
+ </section>
+
+ <section class="final" id="agendar">
+  <div class="wrap">
+   <span class="the">bora ficar</span>
+   <h2 class="glam" aria-label="Glam"><span class="neon n2">G</span><span class="neon n3">L</span><span class="neon n4 broken">A</span><span class="neon n5">M</span></h2>
+   <div class="bs">BEAUTY SPACE</div>
+   <p>O seu novo visual começa no salão. Escolha o serviço e o melhor horário pra você.</p>
+   <a class="cta" href="#agendamento"><svg viewBox="0 0 24 24"><use href="#i-cal"/></svg>Agendar horário</a>
+  </div>
+ </section>
+</main>
+
+<section class="book" id="book" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+ <div class="bk-top"><a class="bk-brand" href="#">THE GLAM</a><a class="back" href="#">← Voltar ao site</a></div>
+ <div class="bk-body"><div class="wrap">
+  <span class="badge">Agendamento online · em breve</span>
+  <h2 id="bkTitle" style="margin-bottom:10px">Agende seu <em>horário</em></h2>
+  <p class="lead" style="margin-bottom:30px">Escolha o serviço, o dia e o horário. Por enquanto, o pedido segue pelo direct do Instagram e o salão confirma com você.</p>
+  <div class="bk-grid">
+   <div>
+    <div class="card"><h3>Serviço</h3><p class="hint">Pode escolher mais de um.</p><div class="chips" id="bkSvc"></div></div>
+    <div class="card"><h3>Dia</h3><p class="hint">Próximos 14 dias.</p><div class="days" id="bkDay"></div></div>
+    <div class="card"><h3>Horário</h3><p class="hint">Horários de exemplo — a agenda real entra aqui depois.</p><div class="times" id="bkTime"></div></div>
+    <div class="card"><h3>Seus dados</h3><p class="hint">Pra o salão confirmar o horário.</p>
+     <div class="two"><div class="fld"><label for="bkName">Nome</label><input id="bkName" autocomplete="name"></div>
+     <div class="fld"><label for="bkPhone">WhatsApp</label><input id="bkPhone" inputmode="tel" autocomplete="tel" placeholder="(51) 9 9999-9999"></div></div>
+     <div class="fld"><label for="bkNote">Observação (opcional)</label><textarea id="bkNote" placeholder="Ex.: quero clarear as pontas, tenho foto de referência"></textarea></div>
+    </div>
+   </div>
+   <aside class="card sum" aria-live="polite">
+    <h3>Seu pedido</h3><p class="hint">Confira antes de enviar.</p>
+    <dl><dt>Serviço</dt><dd id="sSvc"></dd><dt>Dia</dt><dd id="sDay"></dd><dt>Horário</dt><dd id="sTime"></dd><dt>Nome</dt><dd id="sName"></dd></dl>
+    <div class="btns">
+     <button class="btn pri" id="bkCopy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar pedido</button>
+     <a class="btn sec" href="https://www.instagram.com/theglamsalao/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg>Abrir o direct</a>
+     <button class="btn sec" id="bkClear" type="button">Limpar</button>
+    </div>
+    <p class="msg" id="bkMsg"></p>
+    <p class="fine">Copie o pedido e cole no direct. Quando o agendamento online estiver pronto, esta aba passa a reservar direto.</p>
+   </aside>
+  </div>
+ </div></div>
+</section>
+<footer><div class="wrap">The Glam Beauty Space — site feito de presente, com muito carinho, pra celebrar esse começo.</div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+const SVCS = [
+ ['i-sc','Corte','Do repicado ao chanel: pensado pro seu rosto e pro seu dia a dia.','#ff3d8b'],
+ ['i-drop','Coloração & mechas','Loiro, ruivo, fantasia ou aquele castanho iluminado.','#2fd6d0'],
+ ['i-wind','Escova & penteado','Pra festa, pra foto ou só porque você merece.','#d8ad6a'],
+ ['i-leaf','Tratamentos','Hidratação, nutrição e reconstrução pra fios fortes e com brilho.','#a874ff'],
+ ['i-brush','Maquiagem','Da pele natural ao glam completo.','#ff3d8b'],
+ ['i-nail','Unhas','Mãos e pés impecáveis, do clássico à nail art.','#2fd6d0']
+];
+$('svcs').innerHTML = SVCS.map(([i,t,d,c],n) =>
+ `<article class="svc rv" style="--c:${c};--dl:${(n%3)*.12}s"><svg><use href="#${i}"/></svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const TILES = [['#ff3d8b','#8a3cff','i-sc'],['#2fd6d0','#16100c','i-star'],['#d8ad6a','#ff3d8b','i-drop'],['#8a3cff','#2fd6d0','i-brush'],['#5b4232','#d8ad6a','i-wind'],['#ff3d8b','#2fd6d0','i-nail']];
+$('ig').innerHTML = TILES.map(([a,b,i],n) =>
+ `<a class="rv" style="--dl:${n*.08}s;background:linear-gradient(135deg,${a},${b})" href="https://www.instagram.com/theglamsalao/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><svg><use href="#${i}"/></svg></a>`).join('');
+
+const WORDS = ['corte','cor','escova','tratamento','make','unhas'];
+$('r1').innerHTML = Array(4).fill(WORDS.map(w => `<span>${w}</span>`).join('')).join('');
+$('r2').innerHTML = Array(4).fill(WORDS.map(w => `<span>${w} <b class="dot">✦</b></span>`).join('')).join('');
+
+// palavras do "sobre"
+const wp = $('words');
+{
+ const end = wp.querySelector('.end').textContent; wp.querySelector('.end').remove();
+ const base = wp.textContent.trim().split(/\s+/).map(w => `<span${/^(cabelo|azul,?)$/.test(w) ? ' class="bl"' : ''}>${w}</span>`);
+ const pk = end.split(/\s+/).map(w => `<span class="pk">${w}</span>`);
+ wp.innerHTML = base.concat(pk).join(' ');
+}
+const wspans = [...wp.children];
+
+// respingos
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+let dots = '';
+for (const [cx,cy,col] of [[180,300,'#ff3d8b'],[820,160,'#2fd6d0'],[640,470,'#d8ad6a'],[420,120,'#8a3cff']]) for (let k = 0; k < 40; k++) {
+ const a = rnd()*6.283, r = Math.pow(rnd(),1.6)*150;
+ dots += `<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy+Math.sin(a)*r*.7).toFixed(1)}" r="${(rnd()*5+.6).toFixed(1)}" fill="${col}" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`;
+}
+$('dots').innerHTML = dots;
+
+// revelar ao entrar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+const fin = $('agendar');
+const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fin.classList.add('lit'); fio.disconnect(); } }), {threshold:.4});
+fio.observe(fin);
+
+// logo que vira marca do topo
+const logo = $('logo'), slot = $('slot'), nav = $('nav'), paint = document.querySelector('.paint'), dim = $('dim'), root = document.documentElement;
+let nat = null, w1 = 2000, w2 = 2000;
+function measure(){
+ logo.style.transform = 'none';
+ const r = logo.getBoundingClientRect();
+ nat = {cx:r.left + r.width/2, cy:r.top + scrollY + r.height/2, w:r.width, h:r.height};
+ w1 = $('r1').scrollWidth/4 || 2000; w2 = $('r2').scrollWidth/4 || 2000;
+}
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+
+function frame(){
+ const y = scrollY, vh = innerHeight;
+ const h = ease(clamp(y / (vh*.75)));
+ nav.style.setProperty('--nav', clamp((h - .55) / .3).toFixed(3));
+ $('extras').style.setProperty('--heroFade', (1 - clamp(y/(vh*.3))).toFixed(3));
+ if (!reduce && nat) {
+  const s = slot.getBoundingClientRect();
+  const sc = 1 + (s.height/nat.h*1.35 - 1)*h;
+  const tx = (s.left + s.width/2 - nat.cx)*h;
+  const ty = (nat.cy - y) * (1-h) + (s.top + s.height/2)*h - (nat.cy - y);
+  logo.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+  logo.querySelector('.spray').style.visibility = h > .4 ? 'hidden' : 'visible';
+ }
+ if (reduce) logo.style.opacity = 1 - clamp(y/(vh*.6));
+ // muro: parallax leve + cor que muda + escurece pra leitura
+ const p = clamp(y / Math.max(1, root.scrollHeight - vh));
+ if (!reduce) paint.style.transform = `translate3d(${(Math.sin(p*6.28)*2).toFixed(2)}%, ${(-p*6).toFixed(2)}%, 0) scale(${(1 + p*.08).toFixed(3)})`;
+ paint.style.filter = `hue-rotate(${(Math.sin(p*3.14)*-22).toFixed(1)}deg)`;
+ dim.style.setProperty('--dim', (clamp(y/vh)*.5).toFixed(3));
+ // palavras acendem
+ const sr = $('sobre').getBoundingClientRect();
+ const q = clamp((-sr.top + vh*.15) / (sr.height - vh*.9));
+ const lit = Math.round(q*wspans.length*1.08);
+ wspans.forEach((w,i) => w.classList.toggle('on', reduce || i < lit));
+ // letreiro corrido
+ if (!reduce) {
+  const mo = y*.35;
+  $('r1').style.transform = `translateX(${(-(mo % w1)).toFixed(1)}px)`;
+  $('r2').style.transform = `translateX(${(-w2 + (mo % w2)).toFixed(1)}px)`;
+ }
+}
+measure();
+document.fonts && document.fonts.ready.then(() => { measure(); frame(); });
+addEventListener('resize', () => { measure(); frame(); });
+addEventListener('scroll', frame, {passive:true});
+frame();
+
+
+// ---------- aba de agendamento ----------
+{
+const book = $('book');
+const DOW = ['dom','seg','ter','qua','qui','sex','sáb'], MON = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const TIMES = []; for (let h = 9; h <= 19; h++) for (const m of ['00','30']) if (!(h === 19 && m === '30')) TIMES.push(`${String(h).padStart(2,'0')}:${m}`);
+const today = new Date(); today.setHours(0,0,0,0);
+const DAYS = Array.from({length:14}, (_,i) => { const d = new Date(today); d.setDate(d.getDate() + i + 1); return d; });
+let st = {svc:[], day:null, time:null, name:'', phone:'', note:''};
+try { const sv = JSON.parse(localStorage.getItem('glamBook') || 'null'); if (sv) st = Object.assign(st, sv); } catch(e) {}
+if (st.day && !DAYS.some(d => d.toISOString().slice(0,10) === st.day)) st.day = null;
+const save = () => { try { localStorage.setItem('glamBook', JSON.stringify(st)); } catch(e) {} };
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => { const d = new Date(iso + 'T12:00'); return `${DOW[d.getDay()]}, ${d.getDate()} de ${MON[d.getMonth()]}`; };
+
+$('bkSvc').innerHTML = SVCS.map(([,t]) => `<button type="button" class="chip" data-v="${esc(t)}">${esc(t)}</button>`).join('');
+$('bkDay').innerHTML = DAYS.map(d => `<button type="button" class="chip day" data-v="${d.toISOString().slice(0,10)}"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join('');
+$('bkTime').innerHTML = TIMES.map(t => `<button type="button" class="chip" data-v="${t}">${t}</button>`).join('');
+
+function render(){
+ $('bkSvc').querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', st.svc.includes(b.dataset.v)));
+ $('bkDay').querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', st.day === b.dataset.v));
+ $('bkTime').querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', st.time === b.dataset.v));
+ const set = (id, v, ph) => { const el = $(id); el.textContent = v || ph; el.classList.toggle('empty', !v); };
+ set('sSvc', st.svc.join(', '), 'Escolha um serviço');
+ set('sDay', st.day ? fmt(st.day) : '', 'Escolha o dia');
+ set('sTime', st.time, 'Escolha o horário');
+ set('sName', st.name, 'Seu nome');
+ $('bkCopy').disabled = !(st.svc.length && st.day && st.time && st.name.trim());
+}
+$('bkSvc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const v = b.dataset.v;
+ st.svc = st.svc.includes(v) ? st.svc.filter(x => x !== v) : st.svc.concat(v); save(); render(); });
+$('bkDay').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.day = b.dataset.v; save(); render(); });
+$('bkTime').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.time = b.dataset.v; save(); render(); });
+[['bkName','name'],['bkPhone','phone'],['bkNote','note']].forEach(([id,k]) => { $(id).value = st[k] || ''; $(id).addEventListener('input', e => { st[k] = e.target.value; save(); render(); }); });
+$('bkCopy').addEventListener('click', async () => {
+ const txt = `Oi, The Glam! Quero agendar:\n• Serviço: ${st.svc.join(', ')}\n• Dia: ${fmt(st.day)}\n• Horário: ${st.time}\n• Nome: ${st.name}` + (st.phone ? `\n• WhatsApp: ${st.phone}` : '') + (st.note ? `\n• Obs.: ${st.note}` : '');
+ try { await navigator.clipboard.writeText(txt); $('bkMsg').textContent = 'Pedido copiado! Agora é só colar no direct.'; }
+ catch(e) { $('bkMsg').textContent = 'Não deu pra copiar automático — selecione o resumo e copie.'; }
+});
+$('bkClear').addEventListener('click', () => { st = {svc:[], day:null, time:null, name:'', phone:'', note:''}; ['bkName','bkPhone','bkNote'].forEach(i => $(i).value = ''); $('bkMsg').textContent = ''; save(); render(); });
+render();
+
+function route(){
+ const open = location.hash === '#agendamento';
+ book.classList.toggle('open', open); document.body.classList.toggle('booking', open);
+ if (open) { book.scrollTop = 0; setTimeout(() => book.querySelector('.back').focus({preventScroll:true}), 50); }
+}
+book.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search); route(); }));
+addEventListener('keydown', e => { if (e.key === 'Escape' && book.classList.contains('open')) { history.replaceState(null, '', location.pathname + location.search); route(); } });
+addEventListener('hashchange', route); route();
+}
+requestAnimationFrame(() => setTimeout(() => { document.body.classList.add('on'); $('hero').classList.add('lit'); }, 250));
+}
+</script>
+</body>
+</html>
